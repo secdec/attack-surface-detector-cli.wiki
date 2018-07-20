@@ -1,1 +1,1 @@
-Welcome to the attack-surface-detector-cli wiki!
+Welcome to the attack-surface-detector-cli wiki! See the navigation pane on the right for the available documentation.
