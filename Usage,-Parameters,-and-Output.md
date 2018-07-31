@@ -24,9 +24,9 @@ If successful, you should see various output in the console regarding endpoints 
 
 ## Saving to JSON
 
-The detected endpoints can be serialized and stored in a JSON file. This is done using the `-json` and `-output=...` parameters:
+The detected endpoints can be serialized and stored in a JSON file. This is done using the `-json` and `-output-file=...` parameters:
 
-    > java -jar attack-surface-detector-cli.jar C:\...\SourceCode -json -output=C:\...\endpoints.json
+    > java -jar attack-surface-detector-cli.jar C:\...\SourceCode -json -output-file=C:\...\endpoints.json
     
 This `json` output carries extra information and is intended to be used with the `threadfix-ham` module from the ASTAM Correlator through `com.denimgroup.threadfix.framework.engine.full.EndpointSerialization.deserializeAll(..)`. A simplified output can be created by using the `-simple-json` flag instead of `-json`. See the Options section below for more details.
 
@@ -78,7 +78,7 @@ If multiple projects are scanned at once, the JSON output will contain a single 
 
 ***
 
-    -output=...
+    -output-file=...
 Specifies an output file that endpoints will be written to when using JSON serialization. This requires either `-json` or `-simple-json` to also be set, otherwise this flag has no effect.
 
 
