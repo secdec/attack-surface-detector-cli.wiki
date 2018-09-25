@@ -28,11 +28,11 @@ The detected endpoints can be serialized and stored in a JSON file. This is done
 
     > java -jar attack-surface-detector-cli.jar C:\...\SourceCode -json -output-file=C:\...\endpoints.json
     
-This `json` output carries extra information and is intended to be used with the `threadfix-ham` module from the ASTAM Correlator through `com.denimgroup.threadfix.framework.engine.full.EndpointSerialization.deserializeAll(..)`. A simplified output can be created by using the `-simple-json` flag instead of `-json`. See the Options section below for more details.
+This `-json` output uses a common object format for all endpoints generated. By default, these endpoints will not contain source code information. This can be included by adding the `-include-source` flag.
 
 ## Options
 
-    <folder-path>
+    <root-folder>
 Runs endpoint detection on code location in the given folder path. _(Required, unless -path-list-file=... is specified)_
 
 ***
@@ -65,16 +65,23 @@ Runs endpoint detection on each code location specified in the given file list. 
 ***
 
     -json
-Outputs a complete JSON-serialized version of the detected endpoints, intended for deserialization by the `threadfix-ham` module. Endpoints are stored with framework-specific content, wrapped in an object indicating the framework type for that endpoint.
+Outputs a simplified JSON-serialized version of the detected endpoints, intended for use by any JSON parser. It provides a consistent and simplified format for all generated endpoints. JSON generated does not include source code data.
 
 If multiple projects are scanned at once, the JSON output will contain a single array of all endpoints from all scanned projects.
 
 ***
 
-    -simple-json
-Outputs a simplified JSON-serialized version of the detected endpoints, intended for use by any JSON parser. It provides a consistent and simplified format for all generated endpoints.
+    -include-source
+When combined with `-json`, includes source code information for detected endpoints. This includes line number for the associated code and the file path of the source code (relative to the scanned project's root folder.)
+
+***
+
+    -full-json
+Outputs a complete JSON-serialized version of the detected endpoints, intended for deserialization by the `threadfix-ham` module. Endpoints are stored with framework-specific content, wrapped in an object indicating the framework type for that endpoint.
 
 If multiple projects are scanned at once, the JSON output will contain a single array of all endpoints from all scanned projects.
+
+Endpoints retrieved through this method should be deserialized via `com.denimgroup.threadfix.framework.engine.full.EndpointSerialization.deserializeAll(..)` from the `threadfix-ham` module.
 
 ***
 
