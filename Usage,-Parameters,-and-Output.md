@@ -77,7 +77,7 @@ When combined with `-json`, includes source code information for detected endpoi
 ***
 
     -full-json
-Outputs a complete JSON-serialized version of the detected endpoints, intended for deserialization by the `threadfix-ham` module. Endpoints are stored with framework-specific content, wrapped in an object indicating the framework type for that endpoint.
+Outputs a complete JSON-serialized version of the detected endpoints, intended for deserialization by the `threadfix-ham` module. Endpoints are stored with framework-specific content, wrapped in an object indicating the framework type for that endpoint. All available source code information is included.
 
 If multiple projects are scanned at once, the JSON output will contain a single array of all endpoints from all scanned projects.
 
