@@ -60,7 +60,7 @@ Disables diagnostic messages that are usually output by the tool.
 ***
 
     -path-list-file="/path/to/list.txt"
-Runs endpoint detection on each code location specified in the given file list. An example can be found [here.](https://github.com/secdec/astam-correlator/blob/master/threadfix-cli-endpoints/sample-project-list.txt)
+Runs endpoint detection on each code location specified in the given file list. An example can be found [here.](https://github.com/secdec/attack-surface-detector-cli/blob/master/sample-project-list.txt)
 
 ***
 
