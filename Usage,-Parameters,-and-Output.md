@@ -40,12 +40,14 @@ Runs endpoint detection on code location in the given folder path. _(Required, u
     -defaultFramework=<framework>
 Specifies the web framework used in the given code location. If undefined, the HAM module will attempt to detect the framework type automatically. Accepted values at time of writing are:
 1. `JSP` (Java JSP and Servlets)
-2. `DOT_NET_MVC` (ASP.NET MVC)
+2. `DOT_NET_MVC` (ASP.NET MVC,  Web API, ASP.NET Core)
 3. `DOT_NET_WEB_FORMS` (ASP.NET Web Forms)
 4. `STRUTS`
 5. `SPRING_MVC`
 6. `RAILS` (Ruby on Rails)
 7. `PYTHON` (Django)
+
+_ASP.NET technologies are generally grouped under the `DOT_NET_MVC` identifier. This is incorrect, but will be preserved for now for backwards compatibility._
 
 ***
 
